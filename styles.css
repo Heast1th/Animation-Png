@@ -1,0 +1,267 @@
+:root {
+  color-scheme: dark;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #0b1020;
+  color: #e5e7eb;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #182241 0, #0b1020 55%);
+}
+
+header {
+  padding: 2rem clamp(1rem, 4vw, 3rem) 1rem;
+}
+
+header h1 {
+  margin: 0 0 0.35rem;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+}
+
+header p {
+  margin: 0;
+  color: #a5b4fc;
+}
+
+main {
+  display: grid;
+  grid-template-columns: minmax(320px, 420px) minmax(0, 1fr);
+  gap: 1.25rem;
+  padding: 1rem clamp(1rem, 4vw, 3rem) 3rem;
+  align-items: start;
+}
+
+.panel {
+  background: rgba(15, 23, 42, 0.88);
+  border: 1px solid #293553;
+  border-radius: 16px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.25);
+}
+
+.controls {
+  padding: 1rem;
+}
+
+.section {
+  padding: 0.85rem 0;
+  border-bottom: 1px solid #253252;
+}
+
+.section:last-of-type {
+  border-bottom: 0;
+}
+
+h2 {
+  margin: 0 0 0.65rem;
+  font-size: 1rem;
+  color: #c7d2fe;
+}
+
+label {
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.85rem;
+  color: #cbd5e1;
+}
+
+input[type="number"],
+textarea {
+  width: 100%;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  background: #0f172a;
+  color: #e2e8f0;
+  padding: 0.55rem 0.65rem;
+  font: inherit;
+}
+
+input[type="file"] {
+  max-width: 100%;
+  color: #cbd5e1;
+}
+
+.file-label {
+  display: block;
+  margin-bottom: 0.45rem;
+}
+
+.hint {
+  margin: 0.45rem 0;
+  color: #94a3b8;
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+
+code {
+  color: #a5b4fc;
+}
+
+#code-editor {
+  min-height: 230px;
+  resize: vertical;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  tab-size: 2;
+}
+
+.settings {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.7rem;
+}
+
+.settings h2 {
+  grid-column: 1 / -1;
+}
+
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.checkbox input {
+  width: auto;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+button {
+  border: 1px solid #4f46e5;
+  border-radius: 9px;
+  background: #4f46e5;
+  color: white;
+  padding: 0.55rem 0.75rem;
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #6366f1;
+}
+
+button:disabled {
+  cursor: wait;
+  opacity: 0.55;
+}
+
+button.secondary {
+  background: #1e293b;
+  border-color: #475569;
+}
+
+.layer-list {
+  list-style: none;
+  margin: 0.65rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.layer-list li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.45rem;
+  align-items: center;
+  padding: 0.5rem;
+  border: 1px solid #293553;
+  border-radius: 9px;
+  background: #111a30;
+}
+
+.layer-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.82rem;
+}
+
+.layer-meta {
+  display: block;
+  color: #94a3b8;
+  font-size: 0.72rem;
+}
+
+.layer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+.layer-actions button {
+  padding: 0.3rem 0.45rem;
+  font-size: 0.72rem;
+}
+
+.timeline {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 0.6rem;
+  align-items: center;
+}
+
+.timeline label,
+.timeline span {
+  font-size: 0.8rem;
+}
+
+.status {
+  min-height: 1.2rem;
+  margin: 0.75rem 0 0;
+  color: #a5b4fc;
+  font-size: 0.82rem;
+}
+
+.status.error {
+  color: #fca5a5;
+}
+
+.preview-panel {
+  padding: 1rem;
+  position: sticky;
+  top: 1rem;
+}
+
+.canvas-wrap {
+  display: grid;
+  place-items: center;
+  min-height: 320px;
+  overflow: auto;
+  border-radius: 12px;
+  background-color: #cbd5e1;
+  background-image:
+    linear-gradient(45deg, #94a3b8 25%, transparent 25%),
+    linear-gradient(-45deg, #94a3b8 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #94a3b8 75%),
+    linear-gradient(-45deg, transparent 75%, #94a3b8 75%);
+  background-size: 24px 24px;
+  background-position: 0 0, 0 12px, 12px -12px, -12px 0;
+}
+
+#preview {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+@media (max-width: 900px) {
+  main {
+    grid-template-columns: 1fr;
+  }
+
+  .preview-panel {
+    position: static;
+  }
+}
