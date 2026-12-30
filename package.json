@@ -2,9 +2,45 @@
   "name": "animation-png",
   "version": "1.0.0",
   "private": true,
+  "description": "Anima capas PNG desde el navegador o como aplicación de escritorio.",
+  "author": "Heast1th",
   "type": "module",
+  "main": "electron/main.mjs",
   "scripts": {
     "start": "node server.mjs",
-    "test": "node --test tests/*.test.mjs"
+    "start:electron": "electron .",
+    "test": "node --test tests/*.test.mjs",
+    "dist:win": "electron-builder --win --x64"
+  },
+  "devDependencies": {
+    "electron": "^45.8.3",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "toolsets": {
+      "wine": "1.0.1"
+    },
+    "appId": "com.animationpng.desktop",
+    "productName": "Animation PNG",
+    "files": [
+      "index.html",
+      "styles.css",
+      "src/**/*",
+      "server.mjs",
+      "electron/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
   }
 }

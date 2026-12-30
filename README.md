@@ -1,6 +1,6 @@
 # Animation PNG
 
-App web en HTML, CSS y JavaScript puro para animar capas PNG desde el navegador. No usa frameworks, backend ni servicios externos.
+App en HTML, CSS y JavaScript para animar capas PNG desde el navegador. También incluye una versión de escritorio con Electron para generar un instalador de Windows.
 
 ## Ejecutar
 
@@ -10,7 +10,24 @@ Requiere Node.js 18 o superior, solo para el servidor local de desarrollo y las 
 npm start
 ```
 
-Abre [http://127.0.0.1:8080](http://127.0.0.1:8080). No hay dependencias que instalar.
+Abre [http://127.0.0.1:8080](http://127.0.0.1:8080). La versión web no requiere dependencias.
+
+## Ejecutable de Windows
+
+Para ejecutar la versión de escritorio:
+
+```bash
+npm install
+npm run start:electron
+```
+
+Para generar el instalador `.exe`:
+
+```bash
+npm run dist:win
+```
+
+El instalador se genera en `dist/`. La primera compilación descarga las herramientas de Electron y electron-builder.
 
 ## Uso
 
